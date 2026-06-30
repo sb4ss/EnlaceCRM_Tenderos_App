@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/maskable-icon.png" />
+  <link rel="apple-touch-icon" href="/EnlaceCRM_App/public/maskable-icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#251886" />
+  <meta name="description" content="Enlace CRM - Conecta con tus clientes de forma eficiente" />
+  <title>Enlace CRM</title>
+</head>
+
+<body>
+  <div id="root">
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #251886;
+        min-height: 100vh;
+      }
+
+      .initial-html-loader {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background-color: #251886;
+        padding-bottom: 30%;
+        box-sizing: border-box;
+      }
+
+      .initial-html-logo {
+        height: 100px;
+        width: 250px;
+        object-fit: contain;
+        margin-bottom: 16px;
+      }
+
+      .initial-html-spinner {
+        width: 40px;
+        height: 40px;
+        border: 5px solid #5708eb;
+        border-top: 5px solid #ff00f2;
+        border-radius: 50%;
+        animation: html-spin 2s linear infinite;
+        box-sizing: border-box;
+      }
+
+      @keyframes html-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+    <div class="initial-html-loader">
+      <img class="initial-html-logo" src="/enlaceFiado.png" alt="Enlace Fiado" />
+      <div class="initial-html-spinner"></div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>

@@ -1,0 +1,47 @@
+/* ── FirstLoginPage — Estilos específicos ─────────────────────────────────── */
+
+.identifier-toggle {
+  display: flex;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 1.5rem;
+  gap: 4px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 0.5rem 0.75rem;
+  border: none;
+  background: none;
+  border-radius: calc(var(--radius-md) - 4px);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.toggle-btn.active {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.toggle-btn:not(.active):hover {
+  background-color: rgba(231, 231, 231, 0.06);
+  color: var(--text-primary);
+}
+
+.input-hint {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+  opacity: 0.8;
+}
+
+.input-text {
+  color: var(--text-input);
+  ;
+}

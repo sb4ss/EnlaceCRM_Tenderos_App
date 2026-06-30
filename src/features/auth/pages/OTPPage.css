@@ -1,0 +1,96 @@
+/* ── OTPPage — Estilos específicos ────────────────────────────────────────── */
+
+.otp-recipient {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 0.25rem;
+}
+
+.otp-recipient strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.otp-digits {
+  display: flex;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 2rem 0 1.5rem;
+}
+
+.otp-input {
+  width: 46px;
+  height: 54px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  padding: 0;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+  /* Ocultar el cursor nativo para mejor feel */
+  caret-color: var(--primary);
+}
+
+.otp-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+  outline: none;
+  background: rgba(99, 102, 241, 0.04);
+}
+
+.otp-input.filled {
+  border-color: var(--primary);
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.otp-countdown {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+}
+
+.otp-countdown span {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.resend-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: auto;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.resend-btn:hover {
+  color: var(--primary-hover);
+}
+
+.back-link {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: auto;
+  margin-bottom: 1.5rem;
+  transition: color var(--transition-fast);
+}
+
+.back-link:hover {
+  color: var(--text-primary);
+}
