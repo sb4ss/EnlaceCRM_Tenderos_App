@@ -26,16 +26,7 @@
   --transition-normal: 0.25s ease;
 }
 
-/* Light Theme Support (respects system preferences) */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg-color: #f8fafc;
-    --card-bg: #ffffff;
-    --text-primary: #0f172a;
-    --text-secondary: #64748b;
-    --border-color: rgba(0, 0, 0, 0.08);
-  }
-}
+
 
 /* CSS Reset & General Base Styles */
 * {
