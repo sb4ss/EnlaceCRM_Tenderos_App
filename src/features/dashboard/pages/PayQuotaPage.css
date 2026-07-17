@@ -1,0 +1,129 @@
+/* Quota payment selection screen details */
+.quota-debt-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quota-debt-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.quota-debt-value {
+  font-size: 2.3rem;
+  font-weight: 900;
+  color: #251886;
+  letter-spacing: -0.04em;
+  margin: 4px 0 0 0;
+}
+
+.quota-details-summary {
+  display: flex;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 12px 0;
+  margin: 8px 0;
+  justify-content: space-around;
+  gap: 10px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.78rem;
+  flex: 1;
+}
+
+.summary-item span {
+  color: #64748b;
+}
+
+.summary-item strong {
+  color: #251886;
+  font-weight: 700;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #251886;
+  margin: 12px 0 6px 0;
+}
+
+.payment-method-tile-btn {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  transition: all var(--transition-fast);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  margin-top: 12px;
+}
+
+.payment-method-tile-btn:hover {
+  border-color: #251886;
+  background-color: rgba(37, 24, 134, 0.01);
+  transform: translateY(-1px);
+}
+
+.payment-method-tile-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.tile-btn-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.tile-btn-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.25;
+}
+
+.tile-btn-desc {
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.pse-logo-img {
+  width: 58px;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+.tile-btn-map-icon-wrapper {
+  width: 44px;
+  height: 44px;
+  background-color: #eff6ff;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+.map-tile-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}

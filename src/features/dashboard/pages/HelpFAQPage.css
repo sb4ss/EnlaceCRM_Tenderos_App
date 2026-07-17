@@ -1,0 +1,147 @@
+/* ── 15. FAQ / Help Accordion View ──────────────────────────────────────── */
+
+.faq-container-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 8px;
+}
+
+.faq-main-title {
+  font-size: 1.35rem;
+  font-weight: 900;
+  color: #251886;
+  margin: 0 0 2px 0;
+  text-align: left;
+  letter-spacing: -0.02em;
+}
+
+.faq-subtitle {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  text-align: left;
+}
+
+.faq-category-card {
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  transition: all var(--transition-fast);
+  gap: 12px;
+  user-select: none;
+}
+
+.faq-category-card:hover {
+  border-color: rgba(37, 24, 134, 0.2);
+  box-shadow: 0 4px 16px rgba(37, 24, 134, 0.06);
+}
+
+.faq-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  flex: 1;
+}
+
+.faq-card-left h4 {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #251886;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.faq-card-left span {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.faq-arrow {
+  color: #94a3b8;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.faq-arrow.rotated {
+  transform: rotate(90deg);
+  color: #251886;
+}
+
+.faq-expanded-content {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: -4px;
+  padding-bottom: 4px;
+}
+
+.faq-answer-block {
+  background-color: #f8fafc;
+  border-radius: 14px;
+  padding: 14px 16px;
+  border-left: 3px solid #251886;
+  text-align: left;
+}
+
+.faq-answer-block h5 {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.faq-answer-block p {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.faq-answer-block a {
+  color: #251886;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* WhatsApp Support Button */
+.whatsapp-support-btn-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background-color: #22c55e;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 800;
+  border-radius: 999px;
+  height: 50px;
+  padding: 0 24px;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.3);
+  transition: all var(--transition-fast);
+  letter-spacing: 0.02em;
+}
+
+.whatsapp-support-btn-tile:hover {
+  background-color: #16a34a;
+  transform: translateY(-1px);
+}
+
+.whatsapp-btn-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

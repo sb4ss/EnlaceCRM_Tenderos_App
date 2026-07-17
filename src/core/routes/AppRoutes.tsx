@@ -3,27 +3,27 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { FirstLoginPage } from '../../features/auth/pages/FirstLoginPage';
 import { OTPPage } from '../../features/auth/pages/OTPPage';
-import { ReturnUserPage } from '../../features/auth/pages/ReturnUserPage';
-import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
 import { ProtectedRoute } from './ProtectedRoute';
 
-/**
- * Redirige inteligentemente según si el usuario ya tiene datos guardados:
- *   - Sin datos → primer inicio de sesión → /auth/first-login
- *   - Con datos  → usuario recurrente      → /auth/welcome-back
- */
+import { DashboardProvider } from '../../features/dashboard/context/DashboardContext';
+import { DashboardPage } from '../../features/dashboard/pages/DashboardPage';
+import { UserProfilePage } from '../../features/dashboard/pages/UserProfilePage';
+import { HelpFAQPage } from '../../features/dashboard/pages/HelpFAQPage';
+import { PayQuotaPage } from '../../features/dashboard/pages/PayQuotaPage';
+import { CorresponsalesMapPage } from '../../features/dashboard/pages/CorresponsalesMapPage';
+import { AlpinaInvoicesPage } from '../../features/dashboard/pages/AlpinaInvoicesPage';
+import { SuccessPage } from '../../features/dashboard/pages/SuccessPage';
+
 const SmartRedirect: React.FC = () => {
   const { user } = useAuth();
-  return <Navigate to={user ? '/auth/welcome-back' : '/auth/first-login'} replace />;
+  return <Navigate to={user ? '/dashboard' : '/auth/first-login'} replace />;
 };
 
 export const AppRoutes: React.FC = () => {
   return (
     <Routes>
-      {/* Redirección inteligente según estado de sesión */}
       <Route path="/" element={<SmartRedirect />} />
 
-      {/* ── Primer inicio de sesión (sin datos locales) ───────────────────── */}
       <Route
         path="/auth/first-login"
         element={
@@ -33,30 +33,28 @@ export const AppRoutes: React.FC = () => {
         }
       />
 
-      {/* ── OTP — accesible desde ambos flujos ────────────────────────────── */}
       <Route path="/auth/otp" element={<OTPPage />} />
 
-      {/* ── Usuario recurrente (con datos locales) ────────────────────────── */}
+      {/* ── Rutas protegidas del Dashboard (Envueltas en DashboardProvider) ── */}
       <Route
-        path="/auth/welcome-back"
-        element={
-          <ProtectedRoute requireUser>
-            <ReturnUserPage />
-          </ProtectedRoute>
-        }
-      />
-
-      {/* ── Rutas protegidas (requieren token activo) ─────────────────────── */}
-      <Route
-        path="/dashboard"
+        path="/dashboard/*"
         element={
           <ProtectedRoute>
-            <DashboardPage />
+            <DashboardProvider>
+              <Routes>
+                <Route path="" element={<DashboardPage />} />
+                <Route path="perfil" element={<UserProfilePage />} />
+                <Route path="ayuda" element={<HelpFAQPage />} />
+                <Route path="pagar-cuota" element={<PayQuotaPage />} />
+                <Route path="mapa-corresponsales" element={<CorresponsalesMapPage />} />
+                <Route path="facturas-alpina" element={<AlpinaInvoicesPage />} />
+                <Route path="pago-exitoso" element={<SuccessPage />} />
+              </Routes>
+            </DashboardProvider>
           </ProtectedRoute>
         }
       />
 
-      {/* Catch-all */}
       <Route path="*" element={<SmartRedirect />} />
     </Routes>
   );

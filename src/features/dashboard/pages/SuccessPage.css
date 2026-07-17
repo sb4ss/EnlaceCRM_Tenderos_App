@@ -1,0 +1,202 @@
+/* 12. Success Screen View */
+.success-screen-layout {
+  height: 100%;
+  background-color: #ffffff;
+  padding: 24px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.success-content-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: 10px;
+}
+
+.success-logo-wrapper {
+  width: 130px;
+  margin-bottom: 24px;
+}
+
+.success-logo-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Custom Success Checkmark SVG Animation */
+.success-checkmark-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 2;
+  stroke: #10b981;
+  /* green */
+  stroke-miterlimit: 10;
+  box-shadow: inset 0px 0px 0px #10b981;
+  margin-bottom: 24px;
+}
+
+.checkmark-svg {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: block;
+  stroke-width: 3;
+  stroke: #10b981;
+  stroke-miterlimit: 10;
+}
+
+.checkmark-circle {
+  stroke-dasharray: 166;
+  stroke-dashoffset: 166;
+  stroke-width: 3;
+  stroke-miterlimit: 10;
+  stroke: #10b981;
+  fill: none;
+  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+  transform-origin: 50% 50%;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: check 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+@keyframes stroke {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check {
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.success-title-text {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.45;
+  margin: 0 0 24px 0;
+  text-align: center;
+}
+
+.highlight-amount {
+  color: #251886;
+  font-weight: 900;
+}
+
+.success-info-phone-card {
+  background-color: #f8fafc;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.phone-card-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  background-color: #e5e3f6;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.phone-card-details-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  font-size: 0.78rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.phone-card-details-text strong {
+  font-size: 0.88rem;
+  color: #1e293b;
+  margin-top: 1px;
+}
+
+/* Edit phone layout on success screen */
+.success-edit-phone-section {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+}
+
+.success-phone-field-input {
+  flex: 1;
+  min-height: 42px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+  outline: none;
+  background-color: #ffffff;
+  transition: border var(--transition-fast);
+}
+
+.success-phone-field-input:focus {
+  border-color: #251886;
+}
+
+.btn-edit-phone {
+  background-color: #251886;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.btn-edit-phone:hover {
+  background-color: #1e136c;
+}
+
+.success-thanks-message {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #251886;
+  margin: 12px 0 16px 0;
+  letter-spacing: -0.02em;
+}
+
+.success-home-btn {
+  width: 100%;
+  margin-top: 10px;
+  border: 1.5px solid #251886 !important;
+  color: #251886 !important;
+  height: 46px;
+}
+
+.success-home-btn:hover {
+  background-color: rgba(37, 24, 134, 0.05) !important;
+}
