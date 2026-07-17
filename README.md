@@ -1,77 +1,66 @@
-# EnlaceCRM App
+# EnlaceCRM App - Documentación y Arquitectura
 
-Aplicación web React construida sobre Vite, TypeScript, PWA y una arquitectura limpia y modular.
+Aplicación web (PWA) construida con React, Vite, TypeScript, `motion/react` y una arquitectura modular, orientada a características de negocio.
 
 ---
 
 ## Arquitectura del Proyecto: Feature-Driven Design
 
-Para estructurar la aplicación, hemos implementado una **Arquitectura Orientada a Características (Feature-Driven Architecture)** combinada con capas limpias.
+Para asegurar una alta escalabilidad y fácil mantenimiento, la aplicación utiliza una **Arquitectura Orientada a Características (Feature-Driven Architecture)** dividiendo el código en módulos basados en las funciones que hacen dentro de la aplicación, manteniendo los componentes, lógicas y estilos auto-contenidos.
 
-En lugar de agrupar los archivos por su tipo técnico (ej. poner todos los componentes juntos, todos los hooks juntos, etc.), los agrupamos por su **funcionalidad de negocio** (ej. autenticación, clientes, reportes). Esto hace que el código sea modular, fácil de mantener y auto-contenido.
-
-### Estructura de Directorios
-
-Aquí está la distribución simplificada del código dentro de la carpeta `src/`:
-
-```
+###  Estructura Principal
+```text
 src/
-├── core/                  # El "Cerebro" Global
-│   └── animations/        # Configuración global de transiciones y animaciones
-│
-├── components/            # Los "Ladrillos" Básicos (UI Primitives)
-│   └── ui/                # Componentes visuales genéricos y reutilizables (ej. Spinner)
-│
-├── features/              # Las "Funcionalidades de Negocio" (Módulos)
-│   └── auth/              # Módulo de Autenticación / Carga Inicial
-│       └── components/    # Componentes específicos de este módulo (InitialLoader)
-│
+├── core/                  # El "Cerebro" Global (Enrutamiento, Contextos Globales)
+├── components/            # Los "Ladrillos" Básicos (UI Primitives reutilizables)
+├── features/              # Los módulos funcionales de la aplicación
+│   ├── auth/              # Autenticación, Registro y OTP
+│   ├── dashboard/         # Panel principal de usuarios y finanzas
+│   └── loader/            # Splash screen inicial
 ├── App.tsx                # Coordinador Principal de Vistas
-├── main.tsx               # Punto de entrada de React (Renders)
-└── index.css              # Estilos globales y variables de diseño (colores, fuentes)
+├── main.tsx               # Punto de entrada de React 
+└── index.css              # Estilos globales y variables de marca
 ```
 
 ---
 
-## Descripción de las Capas
+## Explicación Detallada de Archivos `.tsx`
 
-### 1. `core/` (El Núcleo)
+### 1. Archivos de Inicialización (`/src`)
+- **`main.tsx`**: Es el archivo principal ejecutado por el navegador. Monta la aplicación React en el DOM (`<div id="root">`), inicializa el `BrowserRouter` y carga el componente `<App />`.
+- **`App.tsx`**: Es el coordinador central. Contiene el estado de la pantalla de carga inicial (`isLoading`). Muestra el `InitialLoader` al abrir la app, y luego de 500ms, monta las rutas de la app a través del componente `<AppRoutes />`.
 
-Contiene todo lo que es global, independiente de la interfaz de usuario y que no pertenece a una característica de negocio en particular.
+### 2. Capa Global: `core/`
+- **`core/auth/AuthContext.tsx`**: Es el **Contexto de Autenticación**. Almacena a nivel global el estado del usuario (`user`) y si está autenticado (`isAuthenticated`). Provee funciones globales como `login(user)` y `logout()`. Todos los demás componentes de la app pueden saber quién es el usuario importando el hook `useAuth()`.
+- **`core/routes/AppRoutes.tsx`**: Define todas las URLs de la aplicación usando `react-router-dom` (ej: `/login`, `/dashboard`). Asigna cada ruta a un componente (Página) específico.
+- **`core/routes/ProtectedRoute.tsx`**: Funciona como un guardián de rutas. Verifica si el usuario en `AuthContext` está autenticado. Si no lo está, lo redirige al flujo de login. Si sí lo está, permite cargar el contenido hijo protegido.
 
-* **Ejemplo actual**: [transitions.ts](file:///d:/software/EnlaceCRM_App/src/core/animations/transitions.ts) contiene las definiciones de animación (`fadeInUp`) que pueden ser reutilizadas en cualquier parte de la aplicación.
+### 3. Componentes Compartidos: `components/`
+- **`components/ui/header/header.tsx`**: Un componente reutilizable para la barra de navegación superior.
+- **`components/ui/input/InputLabel.tsx`**: Componente estándar de inputs de formulario.
+- **`components/ui/spinner/Spinner.tsx`**: Un indicador de carga genérico.
 
-### 2. `components/` (Componentes Compartidos)
+### 4. Módulo: Autenticación (`features/auth/`)
+Agrupa toda la lógica y vistas previas a tener una sesión iniciada.
+- **`pages/FirstLoginPage.tsx`**: Es la pantalla de "Aterrizaje" (Landing/Onboarding). Muestra opciones iniciales como "Ingresar" o "Solicitar crédito".
+- **`pages/LoginPage.tsx`**: Formulario inicial para iniciar sesión, donde el tendero ingresa su número de identificación o celular para recibir un OTP.
+- **`pages/OTPPage.tsx`**: Pantalla de "One Time Password" (Código de seguridad). Tiene una cuenta regresiva y campos para introducir el código de 4 dígitos. Al validarlo exitosamente, ejecuta la función `login()` del `AuthContext`, lo que autoriza al usuario a entrar al Dashboard.
+- **`pages/RegisterPage.tsx`**: Pantalla de afiliación para tenderos o comercios nuevos.
 
-Aquí colocamos los componentes visuales más básicos y genéricos que no tienen lógica de negocio. Son piezas abstractas de diseño que se pueden usar en múltiples módulos.
-
-* **Ejemplo actual**: [Spinner.tsx](file:///d:/software/EnlaceCRM_App/src/components/ui/Spinner.tsx) es un componente genérico de carga que no sabe qué datos se están cargando ni a qué flujo pertenece.
-
-### 3. `features/` (Características del Negocio)
-
-Es el corazón de la arquitectura. Cada subcarpeta aquí adentro representa una funcionalidad del negocio.
-Si el día de mañana agregamos una sección de "Clientes" o "Facturas", crearíamos `src/features/clientes/` y `src/features/facturas/`.
-
-* **Módulo actual**: `src/features/auth/`
-  * [InitialLoader.tsx](file:///d:/software/EnlaceCRM_App/src/features/auth/components/InitialLoader.tsx): Componente que maqueta la pantalla de bienvenida con el logotipo de la marca (`enlaceFiado.png`) y el loader.
-  * [InitialLoader.css](file:///d:/software/EnlaceCRM_App/src/features/auth/components/InitialLoader.css): Estilos Vanilla CSS dedicados para centrar el loader y definir el tamaño del logotipo.
-
----
-
-## Flujo de Carga Inicial (Cómo Funciona)
-
-1. **Entrada**: La aplicación arranca en [main.tsx](file:///d:/software/EnlaceCRM_App/src/main.tsx) montando el componente `<App />` de [App.tsx](file:///d:/software/EnlaceCRM_App/src/App.tsx).
-2. **Estado**: `App.tsx` inicializa un estado `isLoading = true`.
-3. **Animación de Entrada**: Mientras `isLoading` es verdadero, se renderiza la pantalla `<InitialLoader />` envuelta en `<AnimatePresence>` de la biblioteca de animaciones `motion/react`.
-    * Esto activa la animación `fadeInUp`, haciendo que el loader aparezca suavemente desde la izquierda.
-4. **Espera Visual**: Simulamos un retardo de 2.5 segundos para mostrar el cargador (en el futuro, aquí se consultarán tokens del cliente en la URL o localStorage para loguearse con la API de EnlaceCRM).
-5. **Animación de Salida**: Tras cumplirse el tiempo, `isLoading` cambia a `false`. `<AnimatePresence>` se encarga de desvanecer suavemente el loader hacia la derecha (`exit` animation).
-6. **Dashboard**: Se muestra el contenido principal del dashboard.
+### 5. Módulo: Panel Principal (`features/dashboard/`)
+Contiene todas las pantallas y lógicas de la aplicación interna para los clientes autenticados.
+- **`context/DashboardContext.tsx`**: Es un **Contexto Específico del Dashboard**. Se encarga de manejar estados financieros como el `cupoTotal`, `cupoUsado`, `cupoDisponible`, la lista de `facturas` de Alpina y el historial de `movements` (movimientos). Centraliza la lógica para pagar facturas usando el crédito sin tener que pasar propiedades de página en página (prop drilling).
+- **`pages/DashboardPage.tsx`**: Es el centro de operaciones. Muestra la tarjeta con el resumen del crédito disponible, el carrusel de las facturas recientes, y el menú de navegación inferior (Bottom Tabs).
+- **`pages/AlpinaInvoicesPage.tsx`**: Listado detallado de todas las facturas de Alpina listas para pagar.
+- **`pages/CorresponsalesMapPage.tsx`**: Implementa un mapa interactivo (mediante `Leaflet`) para buscar puntos físicos o "Corresponsales" cerca al usuario para pagar su deuda en efectivo.
+- **`pages/PayQuotaPage.tsx`**: Pantalla encargada del flujo para pagar el crédito adeudado. Se conecta hipotéticamente a PSE (simula redreccionar al portal de pago).
+- **`pages/SuccessPage.tsx`**: Pantalla mostrada después de realizar un pago exitoso usando el crédito (ej. facturas pagadas a Alpina). Permite confirmar y editar el número de teléfono del transportista que recibe el comprobante.
+- **`pages/UserProfilePage.tsx`**: Pantalla de Mi Perfil, que muestra información personal del usuario, configuraciones, límites financieros y permite "Cerrar sesión" llamando a `logout()`.
+- **`hooks/usePullToRefresh.ts`**: Lógica personalizada (Hook) para detectar cuando el usuario arrastra la pantalla hacia abajo en su celular (gesto táctil) para refrescar/recargar los datos (como en apps nativas).
 
 ---
 
 ## Estilos y Animaciones
-
-* **Variables CSS**: Los colores primarios (`--primary`), fondos (`--bg-color`) y tipografías se definen de manera centralizada en [index.css](file:///d:/software/EnlaceCRM_App/src/index.css), respetando automáticamente si el sistema operativo del usuario está en Modo Claro u Oscuro.
-* **Vanilla CSS**: En lugar de Tailwind CSS, se utiliza CSS nativo para mantener el proyecto libre de dependencias complejas de compilación de estilos, mejorando la velocidad de carga en dispositivos móviles (PWA).
-* **Framer Motion (`motion/react`)**: Proporciona transiciones suaves a nivel de componentes para dar una experiencia fluida tipo App Nativa.
+- **Archivos CSS Clásicos**: Por velocidad y reducción de dependencias de compilación (como Tailwind), se utiliza Vanilla CSS modularizado en cada carpeta de Feature (Ej: `DashboardPage.css`).
+- **Archivo Global `index.css`**: Aloja las variables de CSS en el `:root`, como colores, tipografías y bordes. Aquí forzamos los colores de la marca para que **no varíen** si el sistema está en modo claro u oscuro.
+- **`motion/react`**: Librería que usamos para envolver rutas con `<AnimatePresence>` o elementos con `<motion.div>`, logrando transiciones fluidas estilo Aplicación Nativa.
