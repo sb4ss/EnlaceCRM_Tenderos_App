@@ -8,7 +8,7 @@ import './DashboardPage.css';
 export const PayQuotaPage: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { cupoUsado, setCupoUsado, setCupoDisponible, cupoTotal, setMovements } = useDashboardData();
+  const { cupoUsado } = useDashboardData();
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   const handlePayQuotaPSE = () => {

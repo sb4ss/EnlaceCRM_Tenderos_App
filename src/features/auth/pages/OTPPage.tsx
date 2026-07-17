@@ -46,7 +46,7 @@ export const OTPPage: React.FC = () => {
 
   // ── Verificar OTP ──────────────────────────────────────────────────────────
   const verifyCode = useCallback(
-    async (code: string) => {
+    async (_code: string) => {
       setIsVerifying(true);
       setError(null);
 
