@@ -141,100 +141,10 @@ export const DashboardPage: React.FC = () => {
                   transition={{ duration: 0.28, ease: 'easeOut' }}
                 >
                   <motion.div
-                    className="card shadow-card card-gradient-light"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.05 }}
-                  >
-                    <div className="card-header-row">
-                      <span className="card-label-tag">CRÉDITO DISPONIBLE</span>
-                      <div className="card-icon-wrapper purple-bg">
-
-                        <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="#251886" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-wallet">
-                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                          <path d="M17 8v-3a1 1 0 0 0 -1 -1h-10a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1 -1 1h-12a2 2 0 0 1 -2 -2v-12" />
-                          <path d="M20 12v4h-4a2 2 0 0 1 0 -4h4" />
-                        </svg>
-                      </div>
-                    </div>
-                    <div className="card-value-display font-large-title">
-                      {formatPesos(cupoDisponible)}
-                      <span className="decimal-cents">,00</span>
-                    </div>
-                  </motion.div>
-
-                  <motion.div
-                    className="card shadow-card card-gradient-purple deuda-total"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.12 }}
-                  >
-                    <div className="card-header-row" >
-                      <span className="card-label-tag text-purple-dark">DEUDA TOTAL</span>
-                      <span className="badge-status-pill purple-badge">Vence el 5 de Julio</span>
-                    </div>
-                    <div className="card-value-display font-large-title text-purple-dark mb-3">
-                      {formatPesos(cupoUsado)}
-                      <span className="decimal-cents">,00</span>
-                    </div>
-                    <motion.button
-                      className="btn btn-primary-pill"
-                      onClick={openPayQuota}
-                      whileTap={{ scale: 0.96 }}
-                      whileHover={{ scale: 1.02 }}
-                      transition={{ type: 'spring', stiffness: 400, damping: 22 }}
-                    >
-                      <span>PAGAR MI CUOTA</span>
-                      <span className="arrow-btn-icon">→</span>
-                    </motion.button>
-                  </motion.div>
-
-                  <motion.div
                     className="providers-section-header"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
-                    transition={{ delay: 0.18, duration: 0.3 }}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" width="16" height="16" className="provider-heading-icon">
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615 3.001 3.001 0 0 0 3.75.615m-7.5 0V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v1.849M3.75 9.349a3.001 3.001 0 0 1 3.75-.615 3.001 3.001 0 0 1 3.75.615m0 0a3.001 3.001 0 0 0 3.75-.615 3.001 3.001 0 0 0 3.75.615m0 0V5.25" />
-                    </svg>
-                    <span>PROVEEDORES DISPONIBLES PARA PAGAR</span>
-                  </motion.div>
-
-                  <motion.div
-                    className="provider-list-item-card"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.22 }}
-                  >
-                    <div className="provider-logo-wrapper">
-                      <img src="/Alpina.png" alt="Alpina" className="provider-logo-img" />
-                    </div>
-                    <div className="provider-info-details">
-                      <h3 className="provider-name-title">Alpina Productos Alimenticios S.A</h3>
-                      {totalAlpinaAdeudado > 0 ? (
-                        <p className="provider-debt-summary">Facturas pendientes: {invoices.length} • Total: {formatPesos(totalAlpinaAdeudado)}</p>
-                      ) : (
-                        <p className="provider-debt-summary no-debt-msg">Sin facturas pendientes de pago</p>
-                      )}
-                    </div>
-
-                    <motion.button
-                      className="btn btn-secondary-outline-pill"
-                      onClick={openAlpinaInvoices}
-                      whileTap={{ scale: 0.94 }}
-                      whileHover={{ scale: 1.04 }}
-                      transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-                    >
-                      PAGAR FACTURA
-                    </motion.button>
-                  </motion.div>
-
-                  <motion.div
-                    className="providers-section-header mt-4"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.25, duration: 0.3 }}
+                    transition={{ delay: 0.05, duration: 0.3 }}
                   >
                     <span>Tus Llaves disponibles para pagos:</span>
                   </motion.div>
@@ -243,7 +153,7 @@ export const DashboardPage: React.FC = () => {
                     className="provider-list-item-card breb-llaves"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.28 }}
+                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.1 }}
                   >
                     <div className="llaves-container">
                       {/* Nequi Llave */}
@@ -281,6 +191,73 @@ export const DashboardPage: React.FC = () => {
                         Adicionar o Modificar Llaves
                       </div>
                     </div>
+                  </motion.div>
+
+
+                  <motion.div
+                    className="providers-section-header mt-4"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.28, duration: 0.3 }}
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor" width="16" height="16" className="provider-heading-icon">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615 3.001 3.001 0 0 0 3.75.615m-7.5 0V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v1.849M3.75 9.349a3.001 3.001 0 0 1 3.75-.615 3.001 3.001 0 0 1 3.75.615m0 0a3.001 3.001 0 0 0 3.75-.615 3.001 3.001 0 0 0 3.75.615m0 0V5.25" />
+                    </svg>
+                    <span>PROVEEDORES DISPONIBLES PARA PAGAR</span>
+                  </motion.div>
+
+                  <motion.div
+                    className="provider-list-item-card"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.32 }}
+                  >
+                    <div className="provider-logo-wrapper">
+                      <img src="/Alpina.png" alt="Alpina" className="provider-logo-img" />
+                    </div>
+                    <div className="provider-info-details">
+                      <h3 className="provider-name-title">Alpina Productos Alimenticios S.A</h3>
+                      {totalAlpinaAdeudado > 0 ? (
+                        <p className="provider-debt-summary">Facturas pendientes: {invoices.length} • Total: {formatPesos(totalAlpinaAdeudado)}</p>
+                      ) : (
+                        <p className="provider-debt-summary no-debt-msg">Sin facturas pendientes de pago</p>
+                      )}
+                    </div>
+
+                    <motion.button
+                      className="btn btn-secondary-outline-pill"
+                      onClick={openAlpinaInvoices}
+                      whileTap={{ scale: 0.94 }}
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+                    >
+                      PAGAR FACTURA
+                    </motion.button>
+                  </motion.div>
+
+                  <motion.div
+                    className="provider-list-item-card mt-3"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.38 }}
+                  >
+                    <div className="provider-logo-wrapper" style={{ padding: "8px" }}>
+                      <img src="/Nutresa.png" alt="Nutresa" className="provider-logo-img" style={{ width: '20' }} />
+                    </div>
+                    <div className="provider-info-details">
+                      <h3 className="provider-name-title">Comercial Nutresa S.A.S</h3>
+                      <p className="provider-debt-summary no-debt-msg">Sin facturas pendientes de pago</p>
+                    </div>
+
+                    <motion.button
+                      className="btn btn-secondary-outline-pill"
+                      onClick={() => alert('Pronto podrás pagar tus facturas de Nutresa.')}
+                      whileTap={{ scale: 0.94 }}
+                      whileHover={{ scale: 1.04 }}
+                      transition={{ type: 'spring', stiffness: 380, damping: 20 }}
+                    >
+                      PAGAR FACTURA
+                    </motion.button>
                   </motion.div>
 
                 </motion.div>
