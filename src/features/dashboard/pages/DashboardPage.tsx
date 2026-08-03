@@ -230,6 +230,59 @@ export const DashboardPage: React.FC = () => {
                     </motion.button>
                   </motion.div>
 
+                  <motion.div
+                    className="providers-section-header mt-4"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    transition={{ delay: 0.25, duration: 0.3 }}
+                  >
+                    <span>Tus Llaves disponibles para pagos:</span>
+                  </motion.div>
+
+                  <motion.div
+                    className="provider-list-item-card breb-llaves"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.35, ease: 'easeOut', delay: 0.28 }}
+                  >
+                    <div className="llaves-container">
+                      {/* Nequi Llave */}
+                      <div className="llave-item">
+                        <div className="llave-brand">
+                          <div className="llave-icon-placeholder"></div>
+                          <span className="llave-brand-name">NEQUI</span>
+                        </div>
+                        <div className="llave-details">
+                          <span className="llave-label">Llave</span>
+                          <div className="llave-value">
+                            71379175
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Banco de Bogota Llave */}
+                      <div className="llave-item">
+                        <div className="llave-brand">
+                          <div className="llave-icon-placeholder"></div>
+                          <div className="llave-brand-name-group">
+                            <div className="llave-bank-icon">B</div>
+                            <span className="llave-bank-name">Banco de Bogotá</span>
+                          </div>
+                        </div>
+                        <div className="llave-details">
+                          <span className="llave-label">Llave</span>
+                          <div className="llave-value">
+                            71379175
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="llave-action">
+                        Adicionar o Modificar Llaves
+                      </div>
+                    </div>
+                  </motion.div>
+
                 </motion.div>
               )}
 

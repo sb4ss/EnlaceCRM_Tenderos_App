@@ -17,8 +17,9 @@ export const AlpinaInvoicesPage: React.FC = () => {
   } = useDashboardData();
 
   const [selectedInvoiceIds, setSelectedInvoiceIds] = useState<string[]>([]);
-  const [invoicePaymentStep, setInvoicePaymentStep] = useState<'none' | 'amount' | 'confirm'>('none');
+  const [invoicePaymentStep, setInvoicePaymentStep] = useState<'none' | 'amount' | 'account' | 'confirm'>('none');
   const [paymentAmountInput, setPaymentAmountInput] = useState<string>('');
+  const [selectedAccount, setSelectedAccount] = useState<'nequi' | 'bogota' | null>(null);
   const [carrierPhoneInput, setCarrierPhoneInput] = useState<string>(carrierPhone);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isProcessingPayment, setIsProcessingPayment] = useState<boolean>(false);
@@ -68,6 +69,16 @@ export const AlpinaInvoicesPage: React.FC = () => {
       return;
     }
 
+    setInvoicePaymentStep('account');
+  };
+
+  const handleAccountSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedAccount) {
+      setErrorMessage('Por favor seleccione una cuenta para pagar.');
+      return;
+    }
+    setErrorMessage(null);
     setInvoicePaymentStep('confirm');
   };
 
@@ -265,6 +276,73 @@ export const AlpinaInvoicesPage: React.FC = () => {
                     </form>
                   )}
 
+                  {invoicePaymentStep === 'account' && (
+                    <form onSubmit={handleAccountSubmit} className="bottom-sheet-inner-form">
+                      <div className="sheet-header-details">
+                        <span className="sheet-title-main">Factura #{invoices.find(inv => inv.id === selectedInvoiceIds[0])?.factura}</span>
+                        <span className="sheet-value-subtitle">Total: {formatPesos(invoices.find(inv => inv.id === selectedInvoiceIds[0])?.faltante || 0)}</span>
+                      </div>
+
+                      <h3 className="sheet-action-prompt-title">Desde que cuenta quieres pagar?</h3>
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', margin: '20px 0' }}>
+                        <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            <input type="radio" name="account" value="nequi" checked={selectedAccount === 'nequi'} onChange={() => setSelectedAccount('nequi')} style={{ width: '20px', height: '20px' }} />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid #ccc' }}></div>
+                              <span style={{ fontWeight: 'bold', fontSize: '14px', letterSpacing: '1px' }}>NEQUI</span>
+                            </div>
+                          </div>
+                          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                            <span style={{ fontSize: '10px', color: '#666' }}>Llave</span>
+                            <div style={{ border: '1px solid #ccc', borderRadius: '4px', padding: '4px 8px', minWidth: '100px', textAlign: 'center', fontWeight: 'bold' }}>
+                              71379175
+                            </div>
+                          </div>
+                        </label>
+
+                        <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                            <input type="radio" name="account" value="bogota" checked={selectedAccount === 'bogota'} onChange={() => setSelectedAccount('bogota')} style={{ width: '20px', height: '20px' }} />
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <div style={{ width: '16px', height: '16px', borderRadius: '50%', border: '2px solid #ccc' }}></div>
+                              <div style={{ fontWeight: 'bold', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                                <div style={{ width: '20px', height: '20px', backgroundColor: '#ffd700', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '12px' }}>B</div>
+                                <span style={{ fontSize: '12px', color: '#333' }}>Banco de Bogotá</span>
+                              </div>
+                            </div>
+                          </div>
+                          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
+                            <span style={{ fontSize: '10px', color: '#666' }}>Llave</span>
+                            <div style={{ border: '1px solid #ccc', borderRadius: '4px', padding: '4px 8px', minWidth: '100px', textAlign: 'center', fontWeight: 'bold' }}>
+                              71379175
+                            </div>
+                          </div>
+                        </label>
+                      </div>
+
+                      <div className="sheet-bottom-summary-bar">
+                        <div className="summary-left-display">
+                          <span>MONTO A PAGAR</span>
+                          <strong>{formatPesos(Number(paymentAmountInput) || 0)}</strong>
+                        </div>
+                        <button type="submit" className="btn btn-primary-pill-action">
+                          <span>CONTINUAR</span>
+                          <span className="arrow-btn-icon">→</span>
+                        </button>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="btn btn-secondary-outline-pill w-full mt-2"
+                        onClick={() => setInvoicePaymentStep('amount')}
+                      >
+                        VOLVER
+                      </button>
+                    </form>
+                  )}
+
                   {invoicePaymentStep === 'confirm' && (
                     <form onSubmit={handlePaymentConfirm} className="bottom-sheet-inner-form">
                       {isProcessingPayment ? (
@@ -308,7 +386,7 @@ export const AlpinaInvoicesPage: React.FC = () => {
                           <button
                             type="button"
                             className="btn btn-secondary-outline-pill w-full mt-2"
-                            onClick={() => setInvoicePaymentStep('amount')}
+                            onClick={() => setInvoicePaymentStep('account')}
                           >
                             CANCELAR
                           </button>

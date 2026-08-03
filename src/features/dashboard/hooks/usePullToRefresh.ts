@@ -36,7 +36,7 @@ interface PullToRefreshReturn {
  *     </div>
  *   </>
  * );
- */
+ */ 
 export const usePullToRefresh = ({
   threshold = 250,
   onRefresh,

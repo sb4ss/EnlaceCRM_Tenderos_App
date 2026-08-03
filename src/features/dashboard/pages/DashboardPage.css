@@ -2051,6 +2051,7 @@
     gap: 8px 12px;
     align-items: start;
     padding: 14px;
+
   }
 
   .provider-logo-wrapper {
@@ -2061,6 +2062,16 @@
   .provider-info-details {
     grid-column: 2 / 3;
     grid-row: 1 / 2;
+  }
+
+  .breb-llaves {
+
+    display: flex;
+    grid-template-columns: 54px 1fr;
+    gap: 8px 12px;
+    align-items: start;
+    padding: 14px;
+
   }
 
   .provider-list-item-card .btn-secondary-outline-pill {
@@ -2090,4 +2101,98 @@
   .app-tab-content {
     padding: 14px 16px 20px 16px;
   }
+}
+
+/* Llaves Section */
+.llaves-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-self: stretch;
+  gap: 16px;
+}
+
+.llave-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.llave-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.llave-icon-placeholder {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+  flex-shrink: 0;
+}
+
+.llave-brand-name {
+  font-weight: bold;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+.llave-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.llave-label {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.llave-value {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  min-width: 110px;
+}
+
+.llave-brand-name-group {
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.llave-bank-icon {
+  width: 22px;
+  height: 22px;
+  background-color: #ffd700;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.llave-bank-name {
+  font-size: 14px;
+  color: #333;
+}
+
+.llave-action {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #402FCA;
+  font-weight: bold;
+  cursor: pointer;
+  text-align: center;
 }
