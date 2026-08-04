@@ -128,7 +128,7 @@ export const AlpinaInvoicesPage: React.FC = () => {
       localStorage.setItem('telefonoTransportista', carrierPhoneInput);
 
       setIsProcessingPayment(false);
-      navigate('/dashboard/pago-exitoso');
+      navigate('/dashboard/confirmacion-pago');
     }, 2500);
   };
 

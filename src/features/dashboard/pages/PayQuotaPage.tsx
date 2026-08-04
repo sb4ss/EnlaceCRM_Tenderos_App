@@ -14,8 +14,7 @@ export const PayQuotaPage: React.FC = () => {
   const handlePayQuotaPSE = () => {
     setIsProcessingPayment(true);
     setTimeout(() => {
-      // aqui abro el navegador y redirijo a pse
-      window.location.href = 'https://portalpagos.payty.com/PortalPagosPayty/WEB/?codigoConvenio=112878';
+      navigate('/dashboard/confirmacion-pago');
       setIsProcessingPayment(false);
     }, 1000);
   };

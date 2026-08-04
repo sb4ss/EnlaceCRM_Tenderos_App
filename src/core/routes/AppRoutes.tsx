@@ -13,6 +13,7 @@ import { PayQuotaPage } from '../../features/dashboard/pages/PayQuotaPage';
 import { CorresponsalesMapPage } from '../../features/dashboard/pages/CorresponsalesMapPage';
 import { AlpinaInvoicesPage } from '../../features/dashboard/pages/AlpinaInvoicesPage';
 import { SuccessPage } from '../../features/dashboard/pages/SuccessPage';
+import { PaymentConfirmationPage } from '../../features/dashboard/pages/PaymentConfirmationPage';
 
 const SmartRedirect: React.FC = () => {
   const { user } = useAuth();
@@ -48,6 +49,7 @@ export const AppRoutes: React.FC = () => {
                 <Route path="pagar-cuota" element={<PayQuotaPage />} />
                 <Route path="mapa-corresponsales" element={<CorresponsalesMapPage />} />
                 <Route path="facturas-alpina" element={<AlpinaInvoicesPage />} />
+                <Route path="confirmacion-pago" element={<PaymentConfirmationPage />} />
                 <Route path="pago-exitoso" element={<SuccessPage />} />
               </Routes>
             </DashboardProvider>
