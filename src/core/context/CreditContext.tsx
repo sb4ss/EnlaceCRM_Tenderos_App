@@ -1,8 +1,7 @@
 import React, { createContext, useContext, useState } from 'react';
-import type { Invoice, Movement } from '../types';
+import type { Invoice, Movement } from '../types/finance';
 
-
-interface DashboardContextProps {
+export interface CreditContextProps {
   cupoDisponible: number;
   setCupoDisponible: React.Dispatch<React.SetStateAction<number>>;
   cupoUsado: number;
@@ -24,9 +23,9 @@ interface DashboardContextProps {
   setLastPaymentAmount: React.Dispatch<React.SetStateAction<number>>;
 }
 
-const DashboardContext = createContext<DashboardContextProps | undefined>(undefined);
+const CreditContext = createContext<CreditContextProps | undefined>(undefined);
 
-export const DashboardProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const CreditProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [cupoDisponible, setCupoDisponible] = useState<number>(1430000);
   const [cupoUsado, setCupoUsado] = useState<number>(520000);
   const cupoTotal = 2000000;
@@ -56,7 +55,7 @@ export const DashboardProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [lastPaymentAmount, setLastPaymentAmount] = useState<number>(0);
 
   return (
-    <DashboardContext.Provider value={{
+    <CreditContext.Provider value={{
       cupoDisponible, setCupoDisponible,
       cupoUsado, setCupoUsado,
       cupoTotal,
@@ -67,14 +66,18 @@ export const DashboardProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       lastPaymentAmount, setLastPaymentAmount
     }}>
       {children}
-    </DashboardContext.Provider>
+    </CreditContext.Provider>
   );
 };
 
-export const useDashboardData = () => {
-  const context = useContext(DashboardContext);
+export const useCreditData = () => {
+  const context = useContext(CreditContext);
   if (!context) {
-    throw new Error('useDashboardData must be used within a DashboardProvider');
+    throw new Error('useCreditData must be used within a CreditProvider');
   }
   return context;
 };
+
+// Alias para compatibilidad hacia atrás si algún componente lo requiere
+export const DashboardProvider = CreditProvider;
+export const useDashboardData = useCreditData;

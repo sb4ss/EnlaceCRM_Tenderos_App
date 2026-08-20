@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useDashboardData } from '../context/DashboardContext';
-import { formatPesos } from '../utils/formatters';
+import { useCreditData } from '../../../core/context/CreditContext';
+import { formatPesos } from '../../../core/utils/formatters';
 import { motion, AnimatePresence } from 'motion/react';
-import './DashboardPage.css';
+import './SuccessPage.css';
 
 export const SuccessPage: React.FC = () => {
   const navigate = useNavigate();
-  const { lastPaymentAmount, carrierPhone, setCarrierPhone } = useDashboardData();
+  const { lastPaymentAmount, carrierPhone, setCarrierPhone } = useCreditData();
   
   const [carrierPhoneInput, setCarrierPhoneInput] = useState(carrierPhone);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -150,7 +150,7 @@ export const SuccessPage: React.FC = () => {
             </>
           )}
         </AnimatePresence>
-        </div>
       </div>
+    </div>
   );
 };

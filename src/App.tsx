@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AnimatePresence } from 'motion/react';
-import { InitialLoader } from './features/loader/components/InitialLoader';
+import { InitialLoader } from './core/components/InitialLoader/InitialLoader';
 import { AppRoutes } from './core/routes/AppRoutes';
 
 export default function App() {

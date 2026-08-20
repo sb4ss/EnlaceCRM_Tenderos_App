@@ -246,3 +246,160 @@ textarea {
     transform: rotate(360deg);
   }
 }
+
+/* ─── Mobile App Shell & Framework Layout ─── */
+.mobile-app-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1e1b4b;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.mobile-app-container {
+  width: 100%;
+  max-width: 410px;
+  height: 840px;
+  background-color: #f4f6f8;
+  border-radius: 40px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 12px #2d3748;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: #1e293b;
+  font-family: var(--font-sans);
+}
+
+@media (max-width: 480px) {
+  .mobile-app-wrapper {
+    padding: 0;
+    background-color: #f4f6f8;
+    min-height: 100dvh;
+    height: 100dvh;
+  }
+
+  .mobile-app-container {
+    max-width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* ─── Flows Shared Internal Layouts (Header, Back Button, Content Areas) ─── */
+.flow-inner-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #f4f6f8;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.flow-header {
+  height: 56px;
+  background-color: #251886;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  gap: 12px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.back-arrow-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flow-header-titles {
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.flow-content-area {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.flow-content-area-scrollable {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  -webkit-overflow-scrolling: touch;
+}
+
+.shadow-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e2e8f0;
+}
+
+.btn-primary-block {
+  width: 100%;
+  background-color: #251886;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary-block:hover {
+  background-color: #3b2bb5;
+}
+
+.btn-primary-block:disabled {
+  background-color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+/* Animations */
+.animate-slide-up {
+  animation: slideUp 0.25s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0.7;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

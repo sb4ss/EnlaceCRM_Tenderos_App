@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import './DashboardPage.css';
+import './HelpFAQPage.css';
 
 export const HelpFAQPage: React.FC = () => {
   const navigate = useNavigate();

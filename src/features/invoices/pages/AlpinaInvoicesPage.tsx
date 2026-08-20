@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
-import { useDashboardData } from '../context/DashboardContext';
-import { formatPesos } from '../utils/formatters';
-import './DashboardPage.css';
+import { useCreditData } from '../../../core/context/CreditContext';
+import { formatPesos } from '../../../core/utils/formatters';
+import './AlpinaInvoicesPage.css';
 
 export const AlpinaInvoicesPage: React.FC = () => {
   const navigate = useNavigate();
@@ -14,7 +14,7 @@ export const AlpinaInvoicesPage: React.FC = () => {
     carrierPhone, setCarrierPhone,
     setMovements,
     setLastPaymentAmount
-  } = useDashboardData();
+  } = useCreditData();
 
   const [selectedInvoiceIds, setSelectedInvoiceIds] = useState<string[]>([]);
   const [invoicePaymentStep, setInvoicePaymentStep] = useState<'none' | 'amount' | 'confirm'>('none');

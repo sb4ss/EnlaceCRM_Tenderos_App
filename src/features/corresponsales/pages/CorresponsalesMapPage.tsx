@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './DashboardPage.css';
+import './CorresponsalesMapPage.css';
 
 export const CorresponsalesMapPage: React.FC = () => {
   const navigate = useNavigate();

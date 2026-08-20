@@ -256,7 +256,6 @@
 
 .sheet-number-underline-input:focus {
   border-bottom-color: #ff00f2;
-  /* Highlight underline on focus */
 }
 
 .sheet-bottom-summary-bar {
@@ -376,16 +375,13 @@
 }
 
 @keyframes shake {
-
   0%,
   100% {
     transform: translateX(0);
   }
-
   25% {
     transform: translateX(-4px);
   }
-
   75% {
     transform: translateX(4px);
   }

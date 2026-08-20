@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../core/auth/AuthContext';
-import { useDashboardData } from '../context/DashboardContext';
-import './DashboardPage.css';
+import { useCreditData } from '../../../core/context/CreditContext';
+import './UserProfilePage.css';
 
 export const UserProfilePage: React.FC = () => {
   const navigate = useNavigate();
   const { user, logout } = useAuth();
-  const { userPhone, setUserPhone } = useDashboardData();
+  const { userPhone, setUserPhone } = useCreditData();
   
   const [isEditingUserPhone, setIsEditingUserPhone] = useState(false);
   const [userPhoneInput, setUserPhoneInput] = useState(userPhone);

@@ -2,14 +2,10 @@ import React, { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { useAuth } from '../../../core/auth/AuthContext';
-import { useDashboardData } from '../context/DashboardContext';
-import { formatPesos } from '../utils/formatters';
+import { useCreditData } from '../../../core/context/CreditContext';
+import { formatPesos } from '../../../core/utils/formatters';
 import './DashboardPage.css';
 import { usePullToRefresh } from '../hooks/usePullToRefresh';
-
-
-
-
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -19,7 +15,7 @@ export const DashboardPage: React.FC = () => {
   const {
     cupoDisponible, cupoUsado, cupoTotal,
     invoices, movements
-  } = useDashboardData();
+  } = useCreditData();
 
   // Permite abrir una pestaña por defecto si venimos de otra página (ej. después de pagar)
   const initialTab = location.state?.initialTab || 'inicio';

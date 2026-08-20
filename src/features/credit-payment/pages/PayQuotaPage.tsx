@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../../core/auth/AuthContext';
-import { useDashboardData } from '../context/DashboardContext';
-import { formatPesos } from '../utils/formatters';
-import './DashboardPage.css';
+import { useCreditData } from '../../../core/context/CreditContext';
+import { formatPesos } from '../../../core/utils/formatters';
+import './PayQuotaPage.css';
 
 export const PayQuotaPage: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { cupoUsado } = useDashboardData();
+  const { cupoUsado } = useCreditData();
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
 
   const handlePayQuotaPSE = () => {
     setIsProcessingPayment(true);
     setTimeout(() => {
-      // aqui abro el navegador y redirijo a pse
+      // Abre el navegador y redirige a PSE
       window.location.href = 'https://portalpagos.payty.com/PortalPagosPayty/WEB/?codigoConvenio=112878';
       setIsProcessingPayment(false);
     }, 1000);

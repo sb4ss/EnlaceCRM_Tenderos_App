@@ -178,3 +178,7 @@
 .btn-logout-danger:hover {
   background-color: #fef2f2;
 }
+
+.text-green {
+  color: #10b981 !important;
+}
